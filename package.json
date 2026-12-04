@@ -1,0 +1,8 @@
+{
+  "name": "paloma-papelaria",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node --env-file=.env server.js" },
+  "dependencies": { "pg": "^8.0.0" },
+  "engines": { "node": ">=20.6" }
+}

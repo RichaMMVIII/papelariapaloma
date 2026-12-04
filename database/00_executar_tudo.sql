@@ -11,4 +11,5 @@ BEGIN;
 \ir 03_views.sql
 \ir 04_permissoes.sql
 \ir 05_dados_iniciais.sql
+\ir 06_estoque_site.sql
 COMMIT;
