@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pedido.css">
 </head>
 <body>
 
@@ -132,23 +133,23 @@
           <h2 id="titulo-chegar">Como chegar</h2>
 
           <h3>Endereço</h3>
-          <address>Rua Abrahão Sabra, 271<br>Jardim Bonsucesso, Guarulhos – SP</address>
+          <address>Rua Adalberto Belini, Nº271<br>Jardim Bananal, Guarulhos – SP<br>CEP: 07152-440</address>
 
           <h3>Ponto de referência</h3>
           <p>Próximo às Óticas Dumont.</p>
 
           <h3>Horário de funcionamento</h3>
           <ul class="horarios">
-            <li><span>Segunda a sexta</span><strong>9h às 18h</strong></li>
-            <li><span>Sábado</span><strong>9h às 16h</strong></li>
+            <li><span>Segunda a sexta</span><strong>9h às 19h</strong></li>
+            <li><span>Sábado</span><strong>9h às 18h</strong></li>
             <li><span>Domingo e feriados</span><strong>Fechado</strong></li>
           </ul>
 
-          <a class="btn btn-primario" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Abrah%C3%A3o+Sabra+271+Guarulhos+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <a class="btn btn-primario" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Adalberto+Belini+271+Guarulhos+SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
         </div>
 
         <div class="mapa">
-          <iframe src="https://www.google.com/maps?q=Rua+Abrah%C3%A3o+Sabra+271+Guarulhos+SP&amp;output=embed" title="Mapa com a localização da loja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe src="https://www.google.com/maps?q=Rua+Adalberto+Belini+271+Guarulhos+SP&amp;output=embed" title="Mapa com a localização da loja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
@@ -159,20 +160,20 @@
     <div class="container rodape-grid">
       <div>
         <h2>Contatos</h2>
-        <p>WhatsApp: (11) 99999-9999</p>
+        <p>WhatsApp: (11) 91949-0394</p>
         <div class="redes">
-          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://wa.me/5511919490394" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/papelaria_paloma/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/p/Bazar-e-Papelaria-Paloma-100066350365382/?locale=pt_BR" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
       <div>
         <h2>Localização</h2>
-        <p>Rua Abrahão Sabra, 271<br>Jardim Bonsucesso<br>Guarulhos – SP</p>
+        <p>Rua Adalberto Belini, 271<br>Jardim Bananal<br>Guarulhos – SP</p>
       </div>
       <div>
         <h2>Funcionamento</h2>
-        <p>Seg. a sex.: 9h às 18h<br>Sábado: 9h às 16h<br>Domingo e feriados: fechado</p>
+        <p>Seg. a sex.: 9h às 19h<br>Sábado: 9h às 18h<br>Domingo e feriados: fechado</p>
       </div>
     </div>
   </footer>
@@ -187,25 +188,15 @@
   (() => {
     'use strict';
 
-    // Ajuste aqui: número do WhatsApp com DDI e DDD, e horários por dia (0 = domingo).
+    // Ajuste aqui os horários por dia (0 = domingo).
     const CONFIG = {
-      whatsapp: '5511999999999',
-      horarios: { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 16] },
+      horarios: { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 18] },
     };
 
-    // Exemplos: substitua pelos produtos e serviços reais.
-    const PRODUTOS = [
-      { nome: 'Caderno universitário 10 matérias', categoria: 'escolar', tipo: 'produto', preco: 24.9, estoque: true, descricao: 'Capa dura, 200 folhas, papel pautado.', imagem: 'assets/caderno.jpg' },
-      { nome: 'Estojo escolar duplo', categoria: 'escolar', tipo: 'produto', preco: 32.5, estoque: true, descricao: 'Dois compartimentos e zíper reforçado.', imagem: 'assets/estojo.jpg' },
-      { nome: 'Lápis de cor 24 cores', categoria: 'escolar', tipo: 'produto', preco: 18.9, estoque: true, descricao: 'Caixa com cores vivas e ponta resistente.', imagem: 'assets/lapis24.jpg' },
-      { nome: 'Tecido algodão estampado', categoria: 'tecidos', tipo: 'produto', preco: 39.9, estoque: true, descricao: 'Venda por metro. Várias estampas.', imagem: 'assets/tecidoalgodao.jpg' },
-      { nome: 'Cetim liso', categoria: 'tecidos', tipo: 'produto', preco: 29.9, estoque: false, descricao: 'Venda por metro. Outras cores sob encomenda.', imagem: 'assets/cetimliso.jpg' },
-      { nome: 'Encadernação de trabalhos', categoria: 'servicos', tipo: 'servico', preco: null, estoque: true, descricao: 'Espiral, wire-o ou capa dura para TCC e apostilas.', imagem: 'assets/encardenacao.jpg' },
-      { nome: 'Impressão e cópias', categoria: 'servicos', tipo: 'servico', preco: null, estoque: true, descricao: 'Preto e branco ou colorido. Envie o arquivo pelo WhatsApp.', imagem: 'assets/impressao.jpg' },
-      { nome: 'Cartão para presente', categoria: 'presentes', tipo: 'produto', preco: 7.5, estoque: true, descricao: 'Modelos para aniversário e datas especiais.', imagem: 'assets/cartaopresente.jpg' },
-      { nome: 'Papel de embrulho', categoria: 'presentes', tipo: 'produto', preco: 12.0, estoque: true, descricao: 'Folha decorada, pacote com 5 unidades.', imagem: 'assets/embrulho.jpg' },
-      { nome: 'Kit presente com laço', categoria: 'presentes', tipo: 'produto', preco: 45.0, estoque: false, descricao: 'Caixa, fita e laço. Montagem sob encomenda.', imagem: 'assets/presente.jpg' },
-    ];
+    // Preenchido com os dados do banco (GET /api/produtos)
+    let PRODUTOS = [];
+    let carregado = false;
+    let erroCarga = false;
 
     const $ = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -229,12 +220,89 @@
     const normalizar = (texto) =>
       texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-    const linkWhatsapp = (p) => {
-      const msg = p.tipo === 'servico'
-        ? `Olá! Gostaria de um orçamento para: ${p.nome}.`
-        : `Olá! Tenho interesse em: ${p.nome} (${moeda(p.preco)}). Ainda está disponível?`;
-      return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    // Guarda o que foi digitado, para não perder quando a lista é redesenhada
+    const rascunhos = new Map();
+    const rascunho = (p) => {
+      const chave = `${p.tipo}-${p.id}`;
+      if (!rascunhos.has(chave)) {
+        rascunhos.set(chave, { aberto: false, quantidade: '1', nome: '', telefone: '', pagamento: 'pix', mensagem: '', enviando: false });
+      }
+      return rascunhos.get(chave);
     };
+
+    function criarCampo(rotulo, elemento, nome, dados) {
+      const label = document.createElement('label');
+      elemento.name = nome;
+      elemento.required = true;
+      elemento.value = dados[nome];
+      elemento.addEventListener('input', () => { dados[nome] = elemento.value; });
+      label.append(rotulo, elemento);
+      return label;
+    }
+
+    function criarFormulario(p, dados) {
+      const form = document.createElement('form');
+      form.className = 'pedido';
+      form.id = `pedido-${p.tipo}-${p.id}`;
+
+      const maximo = p.tipo === 'produto' ? p.estoque : 999;
+
+      const quantidade = document.createElement('input');
+      quantidade.type = 'number';
+      quantidade.min = 1;
+      quantidade.max = maximo;
+      quantidade.step = 1;
+
+      const nome = document.createElement('input');
+      nome.maxLength = 100;
+      nome.autocomplete = 'name';
+
+      const telefone = document.createElement('input');
+      telefone.type = 'tel';
+      telefone.maxLength = 20;
+      telefone.autocomplete = 'tel';
+
+      const pagamento = document.createElement('select');
+      [['pix', 'Pix'], ['dinheiro', 'Dinheiro'], ['cartao_credito', 'Cartão de crédito'], ['cartao_debito', 'Cartão de débito']]
+        .forEach(([valor, texto]) => pagamento.add(new Option(texto, valor)));
+
+      const total = document.createElement('div');
+      total.className = 'pedido-total';
+      const valor = document.createElement('output');
+      total.append('Preço', valor);
+
+      const finalizar = document.createElement('button');
+      finalizar.type = 'submit';
+      finalizar.className = 'btn';
+      finalizar.textContent = 'Finalizar pedido';
+      finalizar.disabled = dados.enviando;
+
+      form.append(
+        criarCampo('Quantidade', quantidade, 'quantidade', dados),
+        total,
+        criarCampo('Seu nome', nome, 'nome', dados),
+        criarCampo('Telefone', telefone, 'telefone', dados),
+        criarCampo('Forma de pagamento', pagamento, 'pagamento', dados),
+        finalizar
+      );
+
+      const calcular = () => {
+        // Não deixa passar do máximo em estoque
+        if (Number(quantidade.value) > maximo) quantidade.value = dados.quantidade = String(maximo);
+        const n = Number(quantidade.value);
+        if (p.preco == null) valor.textContent = 'Sob consulta';
+        else valor.textContent = moeda(Number.isInteger(n) && n > 0 ? Math.round(p.preco * 100) * n / 100 : 0);
+      };
+      quantidade.addEventListener('input', calcular);
+      calcular();
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        finalizarPedido(p, dados);
+      });
+
+      return form;
+    }
 
     function criarCartao(p) {
       const artigo = document.createElement('article');
@@ -262,22 +330,97 @@
       preco.textContent = moeda(p.preco);
       const selo = document.createElement('span');
       selo.className = 'selo';
-      selo.textContent = p.estoque ? 'Em estoque' : 'Sob encomenda';
+      if (p.tipo === 'servico') selo.textContent = 'Serviço';
+      else if (p.estoque > 0) selo.textContent = `Em estoque: ${p.estoque}`;
+      else selo.textContent = 'Sob encomenda';
       linha.append(preco, selo);
 
-      const botao = document.createElement('a');
+      const dados = rascunho(p);
+      const semEstoque = p.tipo === 'produto' && p.estoque <= 0;
+
+      const botao = document.createElement('button');
+      botao.type = 'button';
       botao.className = 'btn';
-      botao.href = linkWhatsapp(p);
-      botao.target = '_blank';
-      botao.rel = 'noopener';
-      botao.textContent = p.tipo === 'servico' ? 'Pedir orçamento' : 'Pedir pelo WhatsApp';
+      botao.textContent = 'Realize o pedido';
+      botao.disabled = semEstoque;
+      botao.setAttribute('aria-expanded', dados.aberto && !semEstoque);
 
       corpo.append(titulo, desc, linha, botao);
+
+      // A aba desce logo abaixo do botão
+      let form = null;
+      const mostrar = () => {
+        form = criarFormulario(p, dados);
+        corpo.insertBefore(form, mensagem);
+        botao.setAttribute('aria-controls', form.id);
+      };
+      const mensagem = document.createElement('p');
+      mensagem.className = 'pedido-msg';
+      mensagem.setAttribute('role', 'status');
+      mensagem.textContent = dados.mensagem;
+      corpo.append(mensagem);
+      if (dados.aberto && !semEstoque) mostrar();
+
+      botao.addEventListener('click', () => {
+        dados.aberto = !dados.aberto;
+        dados.mensagem = mensagem.textContent = '';
+        botao.setAttribute('aria-expanded', dados.aberto);
+        if (dados.aberto) mostrar();
+        else form.remove();
+      });
+
       artigo.append(img, corpo);
       return artigo;
     }
 
+    async function carregarProdutos() {
+      try {
+        const resposta = await fetch('/api/produtos', { cache: 'no-store' });
+        if (!resposta.ok) throw new Error(resposta.status);
+        PRODUTOS = await resposta.json();
+        carregado = true;
+        erroCarga = false;
+      } catch {
+        erroCarga = true;
+      }
+      renderizar();
+    }
+
+    async function finalizarPedido(p, dados) {
+      if (dados.enviando) return; // evita pedido duplicado
+      dados.enviando = true;
+      dados.mensagem = 'Enviando pedido…';
+      renderizar();
+      try {
+        const resposta = await fetch('/api/pedidos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'site' },
+          body: JSON.stringify({
+            tipo: p.tipo, id: p.id, quantidade: Number(dados.quantidade),
+            nome: dados.nome, telefone: dados.telefone, pagamento: dados.pagamento,
+          }),
+        });
+        const corpo = await resposta.json();
+        if (!resposta.ok) throw new Error(corpo.erro);
+        dados.aberto = false;
+        dados.quantidade = '1';
+        dados.mensagem = `Pedido nº ${corpo.pedido} realizado!`;
+      } catch (erro) {
+        dados.mensagem = erro instanceof TypeError
+          ? 'Sem conexão. Verifique com a loja antes de tentar de novo.'
+          : erro.message;
+      }
+      dados.enviando = false;
+      await carregarProdutos(); // reflete o estoque atual no site
+    }
+
     function renderizar() {
+      if (!carregado) {
+        contagem.textContent = erroCarga
+          ? 'Não foi possível carregar os produtos. Tente novamente em instantes.'
+          : 'Carregando produtos…';
+        return;
+      }
       const termo = normalizar(busca.value.trim());
       const itens = PRODUTOS.filter((p) =>
         (categoriaAtual === 'todos' || p.categoria === categoriaAtual) &&
@@ -362,6 +505,11 @@
     $('#ano').textContent = new Date().getFullYear();
 
     renderizar();
+    carregarProdutos();
+    // Atualiza o estoque ao voltar para a aba
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) carregarProdutos();
+    });
     atualizarStatus();
     setInterval(atualizarStatus, 60000);
   })();

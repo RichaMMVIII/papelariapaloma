@@ -1,0 +1,10 @@
+/* Formulário de pedido dentro do cartão */
+.grade { align-items: start; }
+.cartao button.btn { width: 100%; }
+.cartao .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.pedido { display: grid; gap: 0.6rem; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px dashed #bbaed0; animation: descer 0.25s ease; }
+.pedido label { display: grid; gap: 0.2rem; font-size: 0.85rem; font-weight: 600; }
+.pedido input, .pedido select { width: 100%; font: inherit; padding: 0.4rem 0.6rem; border: 1.5px solid #cfc6d8; border-radius: var(--raio); background: #fff; }
+.pedido-total { display: flex; justify-content: space-between; font-weight: 700; }
+.cartao .pedido-msg { flex: none; font-weight: 600; color: var(--roxo); }
+@keyframes descer { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
